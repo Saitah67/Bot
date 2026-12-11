@@ -96,7 +96,8 @@ def webhook():
         url = f"https://graph.facebook.com/v22.0/{PHONE_NUMBER_ID}/messages"
         headers = {"Authorization": f"Bearer {ACCESS_TOKEN}", "Content-Type": "application/json"}
         payload = {"messaging_product": "whatsapp", "to": sender_number, "text": {"body": reply_text}}
-        requests.post(url, headers=headers, json=payload)
+        response = requests.post(url, headers=headers, json=payload)
+        print("Facebook reply:", response.status_code, response.text)
     except Exception as e:
         print("Error:", e)
     return "OK", 200
